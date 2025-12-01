@@ -1,0 +1,9 @@
+Django==5.0
+pymongo==4.6.0
+pandas==2.1.4
+numpy==1.26.2
+matplotlib==3.8.2
+seaborn==0.13.0
+jupyter==1.0.0
+notebook==7.0.6
+ipython==8.18.1
