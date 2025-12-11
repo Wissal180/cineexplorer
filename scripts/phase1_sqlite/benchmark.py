@@ -154,7 +154,7 @@ def run_benchmark(db_path: str = '../../data/imdb.db'):
     print(f"  Temps: {results_without['q9']:.3f}s")
     
     total_without = sum(results_without.values())
-    print(f"\n⏱️  TEMPS TOTAL SANS INDEX: {total_without:.3f}s")
+    print(f"\n TEMPS TOTAL SANS INDEX: {total_without:.3f}s")
     
     # Création des index
     print("\n" + "-"*80)
@@ -162,8 +162,8 @@ def run_benchmark(db_path: str = '../../data/imdb.db'):
     
     # Taille après indexation
     size_after = get_db_size(db_path)
-    print(f"\n📁 Taille de la base APRÈS indexation: {size_after / (1024*1024):.2f} MB")
-    print(f"📈 Augmentation: {(size_after - size_before) / (1024*1024):.2f} MB (+{((size_after - size_before) / size_before * 100):.1f}%)")
+    print(f"\n Taille de la base APRÈS indexation: {size_after / (1024*1024):.2f} MB")
+    print(f"Augmentation: {(size_after - size_before) / (1024*1024):.2f} MB (+{((size_after - size_before) / size_before * 100):.1f}%)")
     
     # Benchmark AVEC index
     print("\n" + "-"*80)
@@ -209,7 +209,7 @@ def run_benchmark(db_path: str = '../../data/imdb.db'):
     print(f"  Temps: {results_with['q9']:.3f}s")
     
     total_with = sum(results_with.values())
-    print(f"\n⏱️  TEMPS TOTAL AVEC INDEX: {total_with:.3f}s")
+    print(f"\n TEMPS TOTAL AVEC INDEX: {total_with:.3f}s")
     
     # Comparaison
     print("\n" + "="*80)
@@ -229,13 +229,13 @@ def run_benchmark(db_path: str = '../../data/imdb.db'):
     print(f"{'TOTAL':<30} {total_without:.3f}s{'':<9} {total_with:.3f}s{'':<9} {total_gain:>6.1f}%")
     
     print("\n" + "="*80)
-    print("✅ BENCHMARK TERMINÉ!")
+    print("BENCHMARK TERMINÉ!")
     print("="*80)
-    print(f"\n📊 Résumé:")
+    print(f"\n Résumé:")
     print(f"  • Gain de performance moyen: {total_gain:.1f}%")
     print(f"  • Augmentation de taille: {((size_after - size_before) / size_before * 100):.1f}%")
     print(f"  • Nombre d'index créés: 20")
-    print(f"\n💡 Conclusion: Les index {'améliorent significativement' if total_gain > 20 else 'améliorent'} les performances")
+    print(f"\n Conclusion: Les index {'améliorent significativement' if total_gain > 20 else 'améliorent'} les performances")
     print(f"   au prix d'une augmentation raisonnable de la taille de la base.")
     
     conn.close()

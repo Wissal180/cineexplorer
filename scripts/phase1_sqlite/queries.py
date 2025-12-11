@@ -1,30 +1,18 @@
 #!/usr/bin/env python3
 """
 Requêtes SQL pour l'exploration de la base IMDB
-Phase 1 - T1.3
 """
 
 import sqlite3
 from typing import List, Tuple
 
 def get_connection(db_path: str = '../../data/imdb.db') -> sqlite3.Connection:
-    """Établit une connexion à la base de données"""
     return sqlite3.connect(db_path)
 
 
-# =============================================================================
-# REQUÊTE 1: Filmographie d'un acteur
-# =============================================================================
 def query_actor_filmography(conn: sqlite3.Connection, actor_name: str) -> List[Tuple]:
     """
-    Retourne la filmographie complète d'un acteur.
-    
-    Args:
-        conn: Connexion SQLite
-        actor_name: Nom de l'acteur (recherche partielle)
-    
-    Returns:
-        Liste de tuples (titre, année, personnages, note)
+    Retourne la filmographie complète d'un acteur
     """
     sql = """
         SELECT 
@@ -44,28 +32,9 @@ def query_actor_filmography(conn: sqlite3.Connection, actor_name: str) -> List[T
     return conn.execute(sql, (f'%{actor_name}%',)).fetchall()
 
 
-# =============================================================================
-# REQUÊTE 2: Top N films par genre et période
-# =============================================================================
-def query_top_movies_by_genre(
-    conn: sqlite3.Connection,
-    genre: str,
-    year_start: int,
-    year_end: int,
-    n: int = 10
-) -> List[Tuple]:
+def query_top_movies_by_genre(conn: sqlite3.Connection, genre: str, year_start: int, year_end: int, n: int = 10) -> List[Tuple]:
     """
-    Retourne les N meilleurs films d'un genre sur une période donnée.
-    
-    Args:
-        conn: Connexion SQLite
-        genre: Genre du film
-        year_start: Année de début
-        year_end: Année de fin
-        n: Nombre de films à retourner
-    
-    Returns:
-        Liste de tuples (titre, année, note, nombre_votes)
+    Retourne les N meilleurs films d'un genre sur une période donnée
     """
     sql = """
         SELECT 
@@ -85,15 +54,9 @@ def query_top_movies_by_genre(
     return conn.execute(sql, (genre, year_start, year_end, n)).fetchall()
 
 
-# =============================================================================
-# REQUÊTE 3: Acteurs multi-rôles
-# =============================================================================
 def query_actors_multiple_roles(conn: sqlite3.Connection) -> List[Tuple]:
     """
-    Trouve les acteurs ayant joué plusieurs personnages dans un même film.
-    
-    Returns:
-        Liste de tuples (nom_acteur, titre_film, nombre_roles, personnages)
+    Trouve les acteurs ayant joué plusieurs personnages dans un même film
     """
     sql = """
         SELECT 
@@ -112,22 +75,9 @@ def query_actors_multiple_roles(conn: sqlite3.Connection) -> List[Tuple]:
     return conn.execute(sql).fetchall()
 
 
-# =============================================================================
-# REQUÊTE 4: Collaborations réalisateur-acteur
-# =============================================================================
-def query_director_actor_collaborations(
-    conn: sqlite3.Connection,
-    actor_name: str
-) -> List[Tuple]:
+def query_director_actor_collaborations(conn: sqlite3.Connection, actor_name: str) -> List[Tuple]:
     """
-    Trouve les réalisateurs ayant travaillé avec un acteur spécifique.
-    
-    Args:
-        conn: Connexion SQLite
-        actor_name: Nom de l'acteur
-    
-    Returns:
-        Liste de tuples (nom_realisateur, nombre_films)
+    Trouve les réalisateurs ayant travaillé avec un acteur spécifique
     """
     sql = """
         SELECT 
@@ -148,15 +98,9 @@ def query_director_actor_collaborations(
     return conn.execute(sql, (f'%{actor_name}%',)).fetchall()
 
 
-# =============================================================================
-# REQUÊTE 5: Genres populaires avec critères
-# =============================================================================
 def query_popular_genres(conn: sqlite3.Connection) -> List[Tuple]:
     """
-    Trouve les genres ayant une note moyenne > 7.0 et plus de 50 films.
-    
-    Returns:
-        Liste de tuples (genre, nombre_films, note_moyenne, votes_total)
+    Trouve les genres ayant une note moyenne supérieure à 7.0 et plus de 50 films
     """
     sql = """
         SELECT 
@@ -176,19 +120,9 @@ def query_popular_genres(conn: sqlite3.Connection) -> List[Tuple]:
     return conn.execute(sql).fetchall()
 
 
-# =============================================================================
-# REQUÊTE 6: Évolution de carrière par décennie (CTE)
-# =============================================================================
 def query_career_evolution(conn: sqlite3.Connection, actor_name: str) -> List[Tuple]:
     """
-    Analyse l'évolution de la carrière d'un acteur par décennie.
-    
-    Args:
-        conn: Connexion SQLite
-        actor_name: Nom de l'acteur
-    
-    Returns:
-        Liste de tuples (decade, nombre_films, note_moyenne)
+    Analyse l'évolution de la carrière d'un acteur par décennie
     """
     sql = """
         WITH actor_movies AS (
@@ -218,19 +152,9 @@ def query_career_evolution(conn: sqlite3.Connection, actor_name: str) -> List[Tu
     return conn.execute(sql, (f'%{actor_name}%',)).fetchall()
 
 
-# =============================================================================
-# REQUÊTE 7: Classement des films par genre (Window Function)
-# =============================================================================
 def query_genre_rankings(conn: sqlite3.Connection, top_n: int = 3) -> List[Tuple]:
     """
-    Pour chaque genre, classe les films et retourne les N meilleurs.
-    
-    Args:
-        conn: Connexion SQLite
-        top_n: Nombre de films à retourner par genre
-    
-    Returns:
-        Liste de tuples (genre, rang, titre, année, note)
+    Pour chaque genre, classe les films et retourne les N meilleurs
     """
     sql = """
         WITH ranked_movies AS (
@@ -262,17 +186,9 @@ def query_genre_rankings(conn: sqlite3.Connection, top_n: int = 3) -> List[Tuple
     return conn.execute(sql, (top_n,)).fetchall()
 
 
-# =============================================================================
-# REQUÊTE 8: Carrière propulsée
-# =============================================================================
 def query_breakout_careers(conn: sqlite3.Connection) -> List[Tuple]:
     """
-    Identifie les personnes dont la carrière a décollé grâce à un film à succès.
-    Avant: films avec < 200k votes
-    Après: films avec > 200k votes
-    
-    Returns:
-        Liste de tuples (nom, film_percée, année, votes, films_avant, films_après)
+    Identifie les personnes dont la carrière a décollé grâce à un film à succès
     """
     sql = """
         WITH person_films AS (
@@ -336,20 +252,9 @@ def query_breakout_careers(conn: sqlite3.Connection) -> List[Tuple]:
     return conn.execute(sql).fetchall()
 
 
-# =============================================================================
-# REQUÊTE 9: Réseau de collaborations (Requête libre)
-# =============================================================================
 def query_collaboration_network(conn: sqlite3.Connection, min_collabs: int = 5) -> List[Tuple]:
     """
-    Analyse le réseau de collaborations entre acteurs et réalisateurs.
-    Identifie les duos les plus prolifiques.
-    
-    Args:
-        conn: Connexion SQLite
-        min_collabs: Nombre minimum de collaborations
-    
-    Returns:
-        Liste de tuples (acteur, realisateur, nb_films, note_moyenne)
+    Analyse le réseau de collaborations entre acteurs et réalisateurs
     """
     sql = """
         WITH actor_director_pairs AS (
@@ -386,87 +291,71 @@ def query_collaboration_network(conn: sqlite3.Connection, min_collabs: int = 5) 
     return conn.execute(sql, (min_collabs,)).fetchall()
 
 
-# =============================================================================
-# FONCTION DE TEST
-# =============================================================================
 def test_all_queries():
-    """Teste toutes les requêtes avec des exemples"""
     conn = get_connection()
     
-    print("="*80)
-    print("TEST DES 9 REQUÊTES SQL")
+    print("Test des 9 requêtes SQL")
     print("="*80)
     
-    # Q1: Filmographie
-    print("\n[Q1] Filmographie d'acteurs célèbres:")
+    print("\nQ1 - Filmographie:")
     results = query_actor_filmography(conn, "Chaplin")
     for row in results[:5]:
         print(f"  {row[0]} ({row[1]}) - Note: {row[3]}")
-    print(f"  ... {len(results)} films au total")
+    print(f"  Total: {len(results)} films")
     
-    # Q2: Top films
-    print("\n[Q2] Top 5 films Drama 1920-1930:")
+    print("\nQ2 - Top films Drama 1920-1930:")
     results = query_top_movies_by_genre(conn, "Drama", 1920, 1930, 5)
     for i, row in enumerate(results, 1):
-        print(f"  {i}. {row[0]} ({row[1]}) - Note: {row[2]}")
+        print(f"  {i}. {row[0]} ({row[1]}) - {row[2]}")
     
-    # Q3: Multi-rôles
-    print("\n[Q3] Acteurs avec plusieurs rôles:")
+    print("\nQ3 - Acteurs multi-rôles:")
     results = query_actors_multiple_roles(conn)
     for row in results[:5]:
         print(f"  {row[0]} dans {row[1]}: {row[2]} rôles")
-    print(f"  ... {len(results)} cas trouvés")
+    print(f"  Total: {len(results)} cas")
     
-    # Q4: Collaborations
-    print("\n[Q4] Réalisateurs ayant travaillé avec Chaplin:")
+    print("\nQ4 - Collaborations avec Chaplin:")
     results = query_director_actor_collaborations(conn, "Chaplin")
     for row in results[:5]:
         print(f"  {row[0]}: {row[1]} films")
     
-    # Q5: Genres populaires
-    print("\n[Q5] Genres populaires (note > 7.0, > 50 films):")
+    print("\nQ5 - Genres populaires:")
     results = query_popular_genres(conn)
     for row in results[:5]:
-        print(f"  {row[0]}: {row[1]} films, note moyenne {row[2]:.2f}")
+        print(f"  {row[0]}: {row[1]} films, note {row[2]:.2f}")
     
-    # Q6: Évolution carrière
-    print("\n[Q6] Évolution de carrière de Chaplin:")
+    print("\nQ6 - Évolution carrière Chaplin:")
     results = query_career_evolution(conn, "Chaplin")
     for row in results:
         avg = f"{row[2]:.2f}" if row[2] else "N/A"
-        print(f"  {row[0]}s: {row[1]} films, note moyenne {avg}")
+        print(f"  {row[0]}s: {row[1]} films, note {avg}")
     
-    # Q7: Rankings
-    print("\n[Q7] Top 3 films par genre (premiers résultats):")
+    print("\nQ7 - Top 3 par genre (extrait):")
     results = query_genre_rankings(conn, 3)
     current_genre = None
     count = 0
     for row in results:
         if row[0] != current_genre:
-            if count >= 3:  # Limiter à 3 genres pour l'affichage
+            if count >= 3:
                 break
             print(f"\n  {row[0]}:")
             current_genre = row[0]
             count += 1
         print(f"    {row[1]}. {row[2]} ({row[3]}) - {row[4]}")
     
-    # Q8: Carrières propulsées
-    print("\n[Q8] Carrières propulsées:")
+    print("\nQ8 - Carrières propulsées:")
     results = query_breakout_careers(conn)
     for row in results[:5]:
         print(f"  {row[0]} avec {row[1]} ({row[2]})")
         print(f"    Avant: {row[4]} films | Après: {row[5]} films")
     
-    # Q9: Réseau collaborations
-    print("\n[Q9] Duos acteur-réalisateur prolifiques:")
+    print("\nQ9 - Duos acteur-réalisateur:")
     results = query_collaboration_network(conn, 5)
     for row in results[:5]:
-        print(f"  {row[0]} & {row[1]}: {row[2]} films (note moy: {row[3]})")
+        print(f"  {row[0]} & {row[1]}: {row[2]} films (note {row[3]})")
     
     conn.close()
-    print("\n" + "="*80)
-    print("✓ Tests terminés avec succès!")
-    print("="*80)
+    print("\nTests terminés")
 
 
 if __name__ == "__main__":
