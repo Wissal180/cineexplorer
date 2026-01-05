@@ -1,0 +1,84 @@
+Test des 9 requêtes SQL
+================================================================================
+
+Q1 - Filmographie:
+  Anchor and Hope (2017) - Note: 6.3
+  Realive (2016) - Note: 5.9
+  Me and Kaminski (2015) - Note: 6.6
+  Prisoners of the Sun (2013) - Note: 3.7
+  Memories of My Melancholy Whores (2011) - Note: 5.9
+  Total: 64 films
+
+Q2 - Top films Drama 1920-1930:
+  1. Metropolis (1927) - 8.3
+  2. The Kid (1921) - 8.3
+  3. The Gold Rush (1925) - 8.2
+  4. The Passion of Joan of Arc (1928) - 8.2
+  5. Napoleon (1927) - 8.2
+
+Q3 - Acteurs multi-rôles:
+  Aaron LaPlante dans Primal: Tales of Savagery: 3 rôles
+  Adam Sandler dans Eight Crazy Nights: 3 rôles
+  Ahmed Helmy dans Can't Complain: 3 rôles
+  Ajay Devgn dans Action Jackson: 3 rôles
+  Ajith Kumar dans Varalaaru: 3 rôles
+  Total: 4734 cas
+
+Q4 - Collaborations avec Chaplin:
+  Charles Chaplin: 13 films
+  Carlos Saura: 4 films
+  S.A. Chandrashekhar: 3 films
+  Alan Rudolph: 2 films
+  Gene Kelly: 1 films
+
+Q5 - Genres populaires:
+  Documentary: 1811 films, note 7.27
+
+Q6 - Évolution carrière Chaplin:
+  1910s: 1 films, note 6.30
+  1920s: 6 films, note 7.70
+  1930s: 2 films, note 8.50
+  1940s: 5 films, note 6.84
+  1950s: 4 films, note 7.45
+  1960s: 6 films, note 6.68
+  1970s: 10 films, note 6.54
+  1980s: 4 films, note 6.33
+  1990s: 10 films, note 7.45
+  2000s: 11 films, note 6.26
+  2010s: 10 films, note 5.73
+
+Q7 - Top 3 par genre (extrait):
+
+  Action:
+    1. Nayeem Diaries (2021) - 9.7
+    2. Katari Krishna (2021) - 9.7
+    3. Bullet Satyam (2021) - 9.7
+
+  Adult:
+    1. The Sinful Dwarf (1973) - 4.9
+
+  Adventure:
+    1. Ramayana: The Legend of Prince Rama (1992) - 9.1
+    2. 1997 (2021) - 9.1
+    3. The Lord of the Rings: The Return of the King (2003) - 9.0
+
+Q8 - Carrières propulsées:
+  Frank Darabont avec The Shawshank Redemption (1994)
+    Avant: 3 films | Après: 3 films
+  Roger Deakins avec The Shawshank Redemption (1994)
+    Avant: 13 films | Après: 9 films
+  Richard Francis-Bruce avec The Shawshank Redemption (1994)
+    Avant: 3 films | Après: 3 films
+  Lee Smith avec Inception (2010)
+    Avant: 4 films | Après: 2 films
+  Gary Sinise avec Forrest Gump (1994)
+    Avant: 3 films | Après: 2 films
+
+Q9 - Duos acteur-réalisateur:
+  Woody Allen & Woody Allen: 26 films (note 7.03)
+  Clint Eastwood & Clint Eastwood: 26 films (note 6.89)
+  Kemal Sunal & Kartal Tibet: 24 films (note 6.93)
+  Kenneth Williams & Gerald Thomas: 24 films (note 6.12)
+  Charles Hawtrey & Gerald Thomas: 21 films (note 6.29)
+
+Tests terminés

@@ -1,0 +1,95 @@
+{% extends 'movies/base.html' %}
+
+{% block title %}{{ movie.title }} - CineExplorer{% endblock %}
+
+{% block content %}
+<nav aria-label="breadcrumb">
+    <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/">Accueil</a></li>
+        <li class="breadcrumb-item"><a href="/movies/">Films</a></li>
+        <li class="breadcrumb-item active">{{ movie.title }}</li>
+    </ol>
+</nav>
+
+<div class="row">
+    <div class="col-md-8">
+        <h1>{{ movie.title }}</h1>
+        <p class="text-muted">{{ movie.year }} • {{ movie.runtime }} min</p>
+        
+        <div class="mb-3">
+            {% for genre in movie.genres %}
+            <span class="badge bg-secondary">{{ genre }}</span>
+            {% endfor %}
+        </div>
+
+        {% if movie.rating %}
+        <div class="alert alert-info">
+            <strong>Note : {{ movie.rating.average }}/10</strong> ({{ movie.rating.votes }} votes)
+        </div>
+        {% endif %}
+
+        <h3>Réalisateurs</h3>
+        <ul>
+            {% for director in movie.directors %}
+            <li>{{ director.name }}</li>
+            {% endfor %}
+        </ul>
+
+        <h3>Scénaristes</h3>
+        <ul>
+            {% for writer in movie.writers %}
+            <li>{{ writer.name }}{% if writer.category %} ({{ writer.category }}){% endif %}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="col-md-4">
+        <h3>Casting</h3>
+        <div class="list-group">
+            {% for actor in movie.cast %}
+            <div class="list-group-item">
+                <strong>{{ actor.name }}</strong><br>
+                <small class="text-muted">
+                    {% for char in actor.characters %}{{ char }}{% if not forloop.last %}, {% endif %}{% endfor %}
+                </small>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% if movie.titles %}
+<div class="mt-4">
+    <h3>Titres alternatifs</h3>
+    <table class="table table-sm">
+        <thead>
+            <tr><th>Région</th><th>Titre</th></tr>
+        </thead>
+        <tbody>
+            {% for title in movie.titles|slice:":10" %}
+            <tr><td>{{ title.region }}</td><td>{{ title.title }}</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endif %}
+
+{% if similar_movies %}
+<div class="mt-4">
+    <h3>Films similaires</h3>
+    <div class="row">
+        {% for similar in similar_movies %}
+        <div class="col-md-3 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h6>{{ similar.title }}</h6>
+                    <p class="card-text text-muted">{{ similar.year }}</p>
+                    <a href="/movies/{{ similar.id }}/" class="btn btn-sm btn-primary">Voir</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+{% endblock %}

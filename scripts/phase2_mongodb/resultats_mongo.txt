@@ -1,0 +1,18 @@
+Exécution des 9 requêtes MongoDB
+================================================================================
+[Q1] Filmographie: 64 résultats en 9.951s
+[Q2] Top films: 5 résultats en 0.464s
+[Q3] Multi-rôles: 100 résultats en 3.706s
+[Q4] Collaborations: 47 résultats en 8.520s
+[Q5] Genres populaires: 1 résultats en 1.357s
+[Q6] Évolution carrière: 11 résultats en 8.615s
+[Q7] Classement: 25 résultats en 2.765s
+[Q8] Carrières propulsées: 50 résultats en 6.922s
+[Q9] Réseau: 30 résultats en 2.798s
+================================================================================
+TEMPS TOTAL MongoDB: 45.099s
+
+Comparaison avec SQLite (sans index):
+SQLite: 399.686s
+MongoDB: 45.099s
+Gain: 88.7%

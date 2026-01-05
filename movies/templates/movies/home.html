@@ -1,0 +1,79 @@
+{% extends 'movies/base.html' %}
+
+{% block title %}Accueil - CineExplorer{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Films</h5>
+                <h2>{{ stats.total_movies }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Acteurs</h5>
+                <h2>{{ stats.total_actors }}</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card text-center">
+            <div class="card-body">
+                <h5 class="card-title">Réalisateurs</h5>
+                <h2>{{ stats.total_directors }}</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mb-4">
+    <div class="col-12">
+        <h3>Top 10 des films les mieux notés</h3>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Titre</th>
+                        <th>Année</th>
+                        <th>Note</th>
+                        <th>Votes</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for movie in top_movies %}
+                    <tr>
+                        <td><a href="/movies/{{ movie.movie_id }}/">{{ movie.title }}</a></td>
+                        <td>{{ movie.year }}</td>
+                        <td>{{ movie.average_rating }}</td>
+                        <td>{{ movie.num_votes }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    <div class="col-12">
+        <h3>Films récents</h3>
+        <div class="row">
+            {% for movie in recent_movies %}
+            <div class="col-md-3 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ movie.title }}</h5>
+                        <p class="card-text">{{ movie.year }}</p>
+                        <a href="/movies/{{ movie.movie_id }}/" class="btn btn-sm btn-primary">Voir détails</a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}

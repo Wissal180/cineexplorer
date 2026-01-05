@@ -1,0 +1,41 @@
+{% extends 'movies/base.html' %}
+
+{% block title %}Recherche - CineExplorer{% endblock %}
+
+{% block content %}
+<h2>Résultats de recherche pour "{{ query }}"</h2>
+
+{% if movies %}
+<div class="mt-4">
+    <h3>Films ({{ movies|length }})</h3>
+    <div class="list-group">
+        {% for movie in movies %}
+        <a href="/movies/{{ movie.movie_id }}/" class="list-group-item list-group-item-action">
+            <h5>{{ movie.title }}</h5>
+            <p class="mb-1 text-muted">{{ movie.year }} - Note: {{ movie.average_rating|default:"N/A" }}</p>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if persons %}
+<div class="mt-4">
+    <h3>Personnes ({{ persons|length }})</h3>
+    <div class="list-group">
+        {% for person in persons %}
+        <div class="list-group-item">
+            <h5>{{ person.name }}</h5>
+            <p class="mb-1 text-muted">{{ person.birth_year|default:"" }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+{% if not movies and not persons %}
+<div class="alert alert-info mt-4">
+    Aucun résultat trouvé pour "{{ query }}"
+</div>
+{% endif %}
+{% endblock %}

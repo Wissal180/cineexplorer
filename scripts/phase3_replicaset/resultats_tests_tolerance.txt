@@ -1,0 +1,25 @@
+TESTS DE TOLÉRANCE AUX PANNES
+
+1. État initial
+   - localhost:27017: SECONDARY
+   - localhost:27018: SECONDARY
+   - localhost:27019: PRIMARY
+
+2. Test écriture
+   - Document inséré: 44.9ms
+   - Réplication: OK
+
+3. Panne PRIMARY (27019 arrêté)
+   - Statut: DOWN
+
+4. Élection nouveau PRIMARY
+   - Nouveau PRIMARY: localhost:27017
+   - Temps élection: 0.0s
+
+5. Lecture après panne
+   - Films accessibles: 36859
+   - Disponibilité: 100%
+
+6. Reconnexion noeud
+   - localhost:27019: SECONDARY
+   - Resynchronisation: OK
